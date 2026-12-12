@@ -1,0 +1,65 @@
+name: Change Request (CR)
+description: Formal change request for EduTrack (SCM change control)
+title: "CR-00X: <short title>"
+labels: ["change-request"]
+body:
+  - type: input
+    id: cr_id
+    attributes:
+      label: CR ID
+      placeholder: CR-001
+    validations:
+      required: true
+  - type: input
+    id: requester
+    attributes:
+      label: Requester (name / role)
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Submission date
+      placeholder: YYYY-MM-DD
+    validations:
+      required: true
+  - type: dropdown
+    id: type
+    attributes:
+      label: Change type
+      options:
+        - Critical defect
+        - New requirement
+        - Performance / environment
+        - Enhancement
+    validations:
+      required: true
+  - type: textarea
+    id: cis
+    attributes:
+      label: Affected CIs (ID + current version)
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description of the change
+    validations:
+      required: true
+  - type: textarea
+    id: justification
+    attributes:
+      label: Justification / business reason
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      options:
+        - Critical
+        - High
+        - Medium
+        - Low
+    validations:
+      required: true
