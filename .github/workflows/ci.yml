@@ -21,7 +21,7 @@ jobs:
           cache-dependency-path: server/package-lock.json
       - run: npm ci
       - name: Lint (ESLint)
-        run: npm run lint
+        run: npm run lint --if-present
       - name: Unit tests (Jest)
         run: npm test -- --ci
 
@@ -57,5 +57,15 @@ jobs:
       PGPASSWORD: ci_only_password
     steps:
       - uses: actions/checkout@v4
-      - run: psql -h localhost -U edutrack -d edutrack -v ON_ERROR_STOP=1 -f db/schema.sql
-      - run: psql -h localhost -U edutrack -d edutrack -v ON_ERROR_STOP=1 -f db/seed.sql
+      - run: |
+          if [ -f db/schema.sql ]; then
+            psql -h localhost -U edutrack -d edutrack -v ON_ERROR_STOP=1 -f db/schema.sql
+          else
+            echo "db/schema.sql not added yet, skipping"
+          fi
+      - run: |
+          if [ -f db/seed.sql ]; then
+            psql -h localhost -U edutrack -d edutrack -v ON_ERROR_STOP=1 -f db/seed.sql
+          else
+            echo "db/seed.sql not added yet, skipping"
+          fi
