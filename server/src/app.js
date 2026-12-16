@@ -1,4 +1,4 @@
-// EduTrack API - Express app (placeholder v1.0)
+// EduTrack API - Express app (v1.0)
 // The app is built here and started in index.js, so Jest can test it
 // without opening a real network port.
 const express = require('express');
@@ -25,6 +25,13 @@ app.use('/api/assessments', assessmentRoutes);
 // Anything else returns 404 as JSON.
 app.use((req, res) => {
   res.status(404).json({ error: 'Not found' });
+});
+
+// Unexpected errors: log them, but never send details to the client.
+// eslint-disable-next-line no-unused-vars
+app.use((err, req, res, next) => {
+  console.error(err);
+  res.status(500).json({ error: 'Something went wrong' });
 });
 
 module.exports = app;
