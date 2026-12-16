@@ -5,10 +5,10 @@ Naming: EDU-[TYPE]-[NNN]. Version: MAJOR.MINOR (1.0 at first baseline). Status: 
 | CI ID | Name | Path | Owner | Baseline | Version | Status | Last commit |
 |---|---|---|---|---|---|---|---|
 | EDU-REQ-001 | Software Requirements Specification | docs/requirements/SRS.md | Cuna | req | 1.0 | Baselined | - |
-| EDU-DES-001 | System Architecture Diagram | docs/design/architecture.png | Cuna | des | - | Planned | - |
-| EDU-DES-002 | Entity Relationship Diagram | docs/design/ERD.png | Danish | des | - | Planned | - |
-| EDU-DES-003 | UML Use Case Diagram | docs/design/use_case.png | Amar | des | - | Planned | - |
-| EDU-DES-004 | Software Design Description | docs/design/SDD.md | Cuna | des | - | Planned | - |
+| EDU-DES-001 | System Architecture Diagram | docs/design/architecture.png | Cuna | des | 1.0 | Baselined | - |
+| EDU-DES-002 | Entity Relationship Diagram | docs/design/ERD.png | Danish | des | 1.0 | Baselined | - |
+| EDU-DES-003 | UML Use Case Diagram | docs/design/use_case.png | Amar | des | 1.0 | Baselined | - |
+| EDU-DES-004 | Software Design Description | docs/design/SDD.md | Cuna | des | 1.0 | Baselined | - |
 | EDU-SRC-001 | Auth route | server/src/routes/auth.js | Danish | prod | - | Planned | - |
 | EDU-SRC-002 | Portfolio route | server/src/routes/portfolio.js | Danish | prod | - | Planned | - |
 | EDU-SRC-003 | Assessment route | server/src/routes/assessment.js | Danish | prod | - | Planned | - |
