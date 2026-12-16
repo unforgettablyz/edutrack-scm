@@ -1,0 +1,64 @@
+// EduTrack ERD source (EDU-DES-002 v1.0). Render: dot -Tpng -Gdpi=150 ERD.dot -o ERD.png
+digraph ERD {
+  graph [rankdir=LR, splines=spline, nodesep=0.8, ranksep=1.6, pad="0.5,0.7", bgcolor="white",
+         label=<<B>EduTrack – Entity Relationship Diagram</B><BR/><FONT POINT-SIZE="11">EDU-DES-002 v1.0 · PostgreSQL · Design Baseline v1.0.0-des</FONT><BR/> >,
+         labelloc=t, ranksep=1.6, fontname="Helvetica", fontsize=18];
+  node  [shape=plain, fontname="Helvetica", fontsize=12];
+  edge  [fontname="Helvetica", fontsize=11, labelfontsize=12, labelfontcolor="#353f8b", color="#353f8b", penwidth=1.4, dir=both];
+
+  users [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#353f8b">
+<TR><TD COLSPAN="3" BGCOLOR="#353f8b"><FONT COLOR="white"><B>users</B></FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="id"><B>PK</B></TD><TD ALIGN="LEFT"><B>id</B></TD><TD ALIGN="LEFT">SERIAL</TD></TR>
+<TR><TD></TD><TD ALIGN="LEFT">name</TD><TD ALIGN="LEFT">VARCHAR(100) NOT NULL</TD></TR>
+<TR><TD ALIGN="LEFT"><FONT COLOR="#b45309">UQ</FONT></TD><TD ALIGN="LEFT">email</TD><TD ALIGN="LEFT">VARCHAR(150) NOT NULL</TD></TR>
+<TR><TD></TD><TD ALIGN="LEFT">password_hash</TD><TD ALIGN="LEFT">VARCHAR(255) NOT NULL</TD></TR>
+<TR><TD></TD><TD ALIGN="LEFT">role</TD><TD ALIGN="LEFT">VARCHAR(10) 'student'|'lecturer'</TD></TR>
+<TR><TD></TD><TD ALIGN="LEFT">created_at</TD><TD ALIGN="LEFT">TIMESTAMP</TD></TR>
+</TABLE>>];
+
+  portfolio_items [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#353f8b">
+<TR><TD COLSPAN="3" BGCOLOR="#353f8b"><FONT COLOR="white"><B>portfolio_items</B></FONT></TD></TR>
+<TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><B>id</B></TD><TD ALIGN="LEFT">SERIAL</TD></TR>
+<TR><TD ALIGN="LEFT" PORT="student_id"><FONT COLOR="#0f766e"><B>FK</B></FONT></TD><TD ALIGN="LEFT">student_id</TD><TD ALIGN="LEFT">INT → users.id</TD></TR>
+<TR><TD></TD><TD ALIGN="LEFT">title</TD><TD ALIGN="LEFT">VARCHAR(150) NOT NULL</TD></TR>
+<TR><TD></TD><TD ALIGN="LEFT">description</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+<TR><TD></TD><TD ALIGN="LEFT">link</TD><TD ALIGN="LEFT">VARCHAR(255)</TD></TR>
+<TR><TD></TD><TD ALIGN="LEFT">created_at</TD><TD ALIGN="LEFT">TIMESTAMP</TD></TR>
+</TABLE>>];
+
+  assessments [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#353f8b">
+<TR><TD COLSPAN="3" BGCOLOR="#353f8b"><FONT COLOR="white"><B>assessments</B></FONT></TD></TR>
+<TR><TD ALIGN="LEFT" PORT="id"><B>PK</B></TD><TD ALIGN="LEFT"><B>id</B></TD><TD ALIGN="LEFT">SERIAL</TD></TR>
+<TR><TD></TD><TD ALIGN="LEFT">title</TD><TD ALIGN="LEFT">VARCHAR(150) NOT NULL</TD></TR>
+<TR><TD ALIGN="LEFT" PORT="lecturer_id"><FONT COLOR="#0f766e"><B>FK</B></FONT></TD><TD ALIGN="LEFT">lecturer_id</TD><TD ALIGN="LEFT">INT → users.id</TD></TR>
+<TR><TD></TD><TD ALIGN="LEFT">due_date</TD><TD ALIGN="LEFT">DATE</TD></TR>
+<TR><TD></TD><TD ALIGN="LEFT">created_at</TD><TD ALIGN="LEFT">TIMESTAMP</TD></TR>
+</TABLE>>];
+
+  marks [label=<
+<TABLE BORDER="1" CELLBORDER="0" CELLSPACING="0" CELLPADDING="5" COLOR="#353f8b">
+<TR><TD COLSPAN="3" BGCOLOR="#353f8b"><FONT COLOR="white"><B>marks</B></FONT></TD></TR>
+<TR><TD ALIGN="LEFT"><B>PK</B></TD><TD ALIGN="LEFT"><B>id</B></TD><TD ALIGN="LEFT">SERIAL</TD></TR>
+<TR><TD ALIGN="LEFT" PORT="assessment_id"><FONT COLOR="#0f766e"><B>FK</B></FONT></TD><TD ALIGN="LEFT">assessment_id</TD><TD ALIGN="LEFT">INT → assessments.id</TD></TR>
+<TR><TD ALIGN="LEFT" PORT="student_id"><FONT COLOR="#0f766e"><B>FK</B></FONT></TD><TD ALIGN="LEFT">student_id</TD><TD ALIGN="LEFT">INT → users.id</TD></TR>
+<TR><TD></TD><TD ALIGN="LEFT">score</TD><TD ALIGN="LEFT">NUMERIC(5,2) 0–100</TD></TR>
+<TR><TD></TD><TD ALIGN="LEFT">feedback</TD><TD ALIGN="LEFT">TEXT</TD></TR>
+<TR><TD COLSPAN="3" ALIGN="LEFT"><FONT POINT-SIZE="10" COLOR="#b45309">UQ (assessment_id, student_id)</FONT></TD></TR>
+</TABLE>>];
+
+  users -> portfolio_items [arrowtail=tee, arrowhead=crow, label="  owns (student)  ", taillabel="1 ", headlabel=" N"];
+  users -> assessments [arrowtail=tee, arrowhead=crow, label="  creates (lecturer)  ", taillabel="1 ", headlabel=" N"];
+  assessments -> marks [arrowtail=tee, arrowhead=crow, label="  has  ", taillabel="1 ", headlabel=" N"];
+  users -> marks [arrowtail=tee, arrowhead=crow, label="  receives (student)  ", taillabel="1 ", headlabel=" N", constraint=false];
+
+  legend [label=<
+<TABLE BORDER="0" CELLSPACING="0" CELLPADDING="3">
+<TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10"><B>PK</B> primary key · <FONT COLOR="#0f766e"><B>FK</B></FONT> foreign key · <FONT COLOR="#b45309">UQ</FONT> unique</FONT></TD></TR>
+<TR><TD ALIGN="LEFT"><FONT POINT-SIZE="10">Line ends: | one · crow's foot = many (all relationships 1 : N)</FONT></TD></TR>
+</TABLE>>];
+  {rank=same; portfolio_items; assessments}
+  {rank=same; marks; legend}
+}
