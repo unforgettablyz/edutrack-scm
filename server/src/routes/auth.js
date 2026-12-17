@@ -1,4 +1,4 @@
-// EDU-SRC-001 Auth route (v1.0)
+// EDU-SRC-001 Auth route (v1.1 - CR-001)
 // FR-01: a registered user can log in with email and password.
 // NFR-02: passwords are only ever compared against bcrypt hashes.
 const express = require('express');
@@ -13,7 +13,7 @@ async function authenticate(email, password, database = db) {
   const result = await database.query('SELECT * FROM users WHERE email = $1', [email]);
   const user = result.rows[0];
   if (!user) return null;
-  const ok = await bcrypt.compare(password.toLowerCase(), user.password_hash);
+  const ok = await bcrypt.compare(password, user.password_hash);
   return ok ? user : null;
 }
 
