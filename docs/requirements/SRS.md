@@ -4,8 +4,8 @@
 | Field | Value |
 |---|---|
 | CI ID | EDU-REQ-001 |
-| Version | 1.0 |
-| Baseline | v1.0.0-req (Requirement Baseline) |
+| Version | 1.1 |
+| Baseline | v1.0.0-req (v1.0); updated by CR-002 for release v1.1.0 |
 | Course | DEQ3093 Software Configuration Management, Group Assignment 1 |
 | File | docs/requirements/SRS.md |
 | Prepared by | Project Manager |
@@ -16,6 +16,7 @@
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 09/12/2026 | First issue for Requirement Baseline v1.0.0-req |
+| 1.1 | 17/12/2026 | FR-05 added to scope by CR-002 (approved by CCB) for v1.1.0 |
 
 > After v1.0.0-req, this document changes only through an approved Change Request, following docs/scm/Change_Control_Policy.md (EDU-DOC-002).
 
@@ -43,7 +44,7 @@ EduTrack is a Student Portfolio & Assessment Management System. It uses React, E
 | FR-02 | A student can add, edit and view portfolio items (title, description, file link). | Functional |
 | FR-03 | A lecturer can create an assessment and record marks for each student. | Functional |
 | FR-04 | A student can view their own marks and feedback. | Functional |
-| FR-05 | (added later by CR-002) A lecturer can export a student's assessment report as PDF. **Not in v1.0.0.** | Functional |
+| FR-05 | A lecturer can export a student's assessment report as PDF. Added by CR-002 for v1.1.0. | Functional |
 
 ---
 
