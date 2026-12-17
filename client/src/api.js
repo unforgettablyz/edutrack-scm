@@ -18,3 +18,20 @@ export async function api(path, { token, method = 'GET', body } = {}) {
   }
   return data;
 }
+
+// CR-002: download a PDF (needs the token, so a normal link will not work).
+export async function downloadPdf(path, token, filename) {
+  const res = await fetch(`${API_URL}/api${path}`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok) {
+    const data = await res.json().catch(() => ({}));
+    throw new Error(data.error || `Download failed (${res.status})`);
+  }
+  const url = URL.createObjectURL(await res.blob());
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = filename;
+  a.click();
+  URL.revokeObjectURL(url);
+}
