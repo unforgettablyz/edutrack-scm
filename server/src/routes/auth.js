@@ -1,17 +1,45 @@
-// EDU-SRC-001 Auth route (placeholder v1.0)
-// Real login with the database and password hashing is added in v1.0.0.
+// EDU-SRC-001 Auth route (v1.0)
+// FR-01: a registered user can log in with email and password.
+// NFR-02: passwords are only ever compared against bcrypt hashes.
 const express = require('express');
+const bcrypt = require('bcryptjs');
+const jwt = require('jsonwebtoken');
+const db = require('../db');
+const { secret } = require('../middleware/requireAuth');
+
+// Returns the user row if email and password match, otherwise null.
+// `database` can be swapped for a fake in unit tests.
+async function authenticate(email, password, database = db) {
+  const result = await database.query('SELECT * FROM users WHERE email = $1', [email]);
+  const user = result.rows[0];
+  if (!user) return null;
+  const ok = await bcrypt.compare(password.toLowerCase(), user.password_hash);
+  return ok ? user : null;
+}
 
 const router = express.Router();
 
-router.post('/login', (req, res) => {
-  const { email, password } = req.body || {};
+router.post('/login', async (req, res, next) => {
+  try {
+    const { email, password } = req.body || {};
+    if (!email || !password) {
+      return res.status(400).json({ error: 'Email and password are required' });
+    }
 
-  if (!email || !password) {
-    return res.status(400).json({ error: 'Email and password are required' });
+    const user = await authenticate(email.trim(), password);
+    if (!user) {
+      return res.status(401).json({ error: 'Invalid email or password' });
+    }
+
+    const token = jwt.sign({ id: user.id, role: user.role }, secret(), { expiresIn: '2h' });
+    return res.json({
+      token,
+      user: { id: user.id, name: user.name, email: user.email, role: user.role },
+    });
+  } catch (err) {
+    return next(err);
   }
-
-  return res.status(501).json({ error: 'Login not implemented yet' });
 });
 
 module.exports = router;
+module.exports.authenticate = authenticate;
