@@ -4,8 +4,8 @@
 | Field | Value |
 |---|---|
 | CI ID | EDU-DES-004 |
-| Version | 1.0 |
-| Baseline | v1.0.0-des (Design Baseline) |
+| Version | 1.1 |
+| Baseline | v1.0.0-des (v1.0); updated by CR-002 for release v1.1.0 |
 | Course | DEQ3093 Software Configuration Management, Group Assignment 1 |
 | File | docs/design/SDD.md |
 | Related CIs | EDU-REQ-001 (SRS), EDU-DES-001 (Architecture diagram), EDU-DES-002 (ERD) |
@@ -17,6 +17,7 @@
 | Version | Date | Change |
 |---|---|---|
 | 1.0 | 09/12/2026 | First issue for Design Baseline v1.0.0-des |
+| 1.1 | 17/12/2026 | Report module (FR-05) designed by CR-002 (approved by CCB) for v1.1.0 |
 
 > After v1.0.0-des, this document changes only through an approved Change Request, following docs/scm/Change_Control_Policy.md (EDU-DOC-002).
 
@@ -39,7 +40,7 @@ EduTrack has three tiers:
 | Tier | Technology | Contents |
 |---|---|---|
 | Client | React (Vite) | pages/Login.jsx; pages/Portfolio.jsx (planned for v1.0.0) |
-| Server | Express REST API | Modules: auth, portfolio, assessment; report (planned stub) |
+| Server | Express REST API | Modules: auth, portfolio, assessment, report (added by CR-002) |
 | Data | PostgreSQL | db/schema.sql, db/seed.sql |
 
 The CI pipeline runs on GitHub Actions (.github/workflows/ci.yml) and checks the code on Pull Requests. The server also has a health check route, `GET /api/health`, which the Jest test and the CI pipeline use.
@@ -65,10 +66,12 @@ The Express app (server/src/app.js) mounts the routers at `/api/auth`, `/api/por
 - Satisfies: FR-03, FR-04, NFR-03
 - Lets a lecturer create an assessment and record marks for each student, and lets a student view their own marks and feedback. Only the owner and lecturers can see a student's marks.
 
-### 3.4 routes/report.js (Report module, planned stub)
-- Route: to be added with the v1.0.0 placeholder code
-- Satisfies: FR-05 (**not in v1.0.0**)
-- PDF export stub only. FR-05 is reserved for CR-002 and is added only through approved change control.
+### 3.4 routes/report.js (Report module, EDU-SRC-004, added by CR-002)
+- Route: `GET /api/report/:studentId.pdf`
+- Satisfies: FR-05, NFR-03
+- Lets a lecturer export one student's assessment report as a PDF file: student name and email, each assessment with score and feedback, and the average score. Uses the pdfkit library (EDU-CFG-003).
+- Access: lecturers only (login required, then a lecturer role check). The PDF contains only the requested student's marks; no password data is included.
+- Client: a "Download PDF" button on the lecturer page.
 
 ---
 
@@ -93,7 +96,7 @@ Relationships (all one-to-many): a student owns portfolio items; a lecturer crea
 |---|---|---|---|
 | S1 | Passwords stored hashed (bcrypt), never in plain text | NFR-02 | auth |
 | S2 | Session cookie after login | FR-01 | auth |
-| S3 | Role check: only the owner and lecturers can see a student's marks | NFR-03 | assessment |
+| S3 | Role check: only the owner and lecturers can see a student's marks; only lecturers can export PDF reports | NFR-03 | assessment, report |
 | S4 | Real .env is never committed; only .env.example with fake values is a CI | – | Repository |
 
 ---
@@ -114,7 +117,7 @@ Relationships (all one-to-many): a student owns portfolio items; a lecturer crea
 | FR-02 | 3.2 routes/portfolio.js, portfolio_items table |
 | FR-03 | 3.3 routes/assessment.js, assessments and marks tables |
 | FR-04 | 3.3 routes/assessment.js, marks table |
-| FR-05 | 3.4 routes/report.js (stub, CR-002) |
+| FR-05 | 3.4 routes/report.js (CR-002) |
 | NFR-01 | Section 6 |
 | NFR-02 | 3.1 routes/auth.js, S1 |
-| NFR-03 | 3.3 routes/assessment.js, S3 |
+| NFR-03 | 3.3 routes/assessment.js, 3.4 routes/report.js, S3 |
