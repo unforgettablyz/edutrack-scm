@@ -1,27 +1,52 @@
-// EduTrack - React app shell (placeholder v1.0)
-import { useEffect, useState } from 'react';
+// EduTrack - React app shell (v1.0)
+// Shows the login page, then the student or lecturer pages by role.
+import { useState } from 'react';
 import Login from './pages/Login.jsx';
-
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:5000';
+import Portfolio from './pages/Portfolio.jsx';
+import Marks from './pages/Marks.jsx';
+import Lecturer from './pages/Lecturer.jsx';
 
 export default function App() {
-  const [apiStatus, setApiStatus] = useState('checking...');
+  const [session, setSession] = useState(null);
+  const [page, setPage] = useState('portfolio');
 
-  useEffect(() => {
-    fetch(`${API_URL}/api/health`)
-      .then((res) => res.json())
-      .then((data) => setApiStatus(data.status))
-      .catch(() => setApiStatus('offline'));
-  }, []);
+  if (!session) {
+    return (
+      <main style={{ fontFamily: 'sans-serif', padding: '2rem', maxWidth: 520 }}>
+        <h1>EduTrack</h1>
+        <p>Student portfolio and assessment tracker.</p>
+        <Login onLogin={setSession} />
+      </main>
+    );
+  }
+
+  const { token, user } = session;
 
   return (
-    <main style={{ fontFamily: 'sans-serif', padding: '2rem', maxWidth: 480 }}>
-      <h1>EduTrack</h1>
-      <p>Student portfolio and assessment tracker (placeholder v1.0).</p>
-      <p>
-        API status: <strong>{apiStatus}</strong>
-      </p>
-      <Login apiUrl={API_URL} />
+    <main style={{ fontFamily: 'sans-serif', padding: '2rem', maxWidth: 900 }}>
+      <header>
+        <h1>EduTrack</h1>
+        <p>
+          Logged in as <strong>{user.name}</strong> ({user.role}){' '}
+          <button type="button" onClick={() => setSession(null)}>
+            Log out
+          </button>
+        </p>
+        {user.role === 'student' && (
+          <nav>
+            <button type="button" onClick={() => setPage('portfolio')}>
+              Portfolio
+            </button>{' '}
+            <button type="button" onClick={() => setPage('marks')}>
+              My marks
+            </button>
+          </nav>
+        )}
+      </header>
+
+      {user.role === 'lecturer' && <Lecturer token={token} />}
+      {user.role === 'student' && page === 'portfolio' && <Portfolio token={token} />}
+      {user.role === 'student' && page === 'marks' && <Marks token={token} />}
     </main>
   );
 }
