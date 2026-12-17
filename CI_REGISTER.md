@@ -4,7 +4,7 @@ Naming: EDU-[TYPE]-[NNN]. Version: MAJOR.MINOR (1.0 at first baseline). Status: 
 
 | CI ID | Name | Path | Owner | Baseline | Version | Status | Last commit |
 |---|---|---|---|---|---|---|---|
-| EDU-REQ-001 | Software Requirements Specification | docs/requirements/SRS.md | Cuna | req | 1.0 | Baselined | - |
+| EDU-REQ-001 | Software Requirements Specification | docs/requirements/SRS.md | Cuna | req | 1.1 | Changed (CR-002) | - |
 | EDU-DES-001 | System Architecture Diagram | docs/design/architecture.png | Cuna | des | 1.0 | Baselined | - |
 | EDU-DES-002 | Entity Relationship Diagram | docs/design/ERD.png | Danish | des | 1.0 | Baselined | - |
 | EDU-DES-003 | UML Use Case Diagram | docs/design/use_case.png | Amar | des | 1.0 | Baselined | - |
