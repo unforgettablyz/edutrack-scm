@@ -1,4 +1,4 @@
-// EDU-SRC-001 Auth route (v1.0)
+// EDU-SRC-001 Auth route (v1.1 - CR-003)
 // FR-01: a registered user can log in with email and password.
 // NFR-02: passwords are only ever compared against bcrypt hashes.
 const express = require('express');
@@ -7,14 +7,22 @@ const jwt = require('jsonwebtoken');
 const db = require('../db');
 const { secret } = require('../middleware/requireAuth');
 
-// Returns the user row if email and password match, otherwise null.
+// Only the columns login needs; never send password_hash further than this.
+function toPublicUser(user) {
+  return { id: user.id, name: user.name, email: user.email, role: user.role };
+}
+
+// Returns the user if email and password match, otherwise null.
 // `database` can be swapped for a fake in unit tests.
 async function authenticate(email, password, database = db) {
-  const result = await database.query('SELECT * FROM users WHERE email = $1', [email]);
+  const result = await database.query(
+    'SELECT id, name, email, password_hash, role FROM users WHERE email = $1 LIMIT 1',
+    [email]
+  );
   const user = result.rows[0];
   if (!user) return null;
   const ok = await bcrypt.compare(password.toLowerCase(), user.password_hash);
-  return ok ? user : null;
+  return ok ? toPublicUser(user) : null;
 }
 
 const router = express.Router();
