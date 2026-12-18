@@ -6,12 +6,13 @@ Format masa: YYYY-MM-DD HH:MM (Malaysia). Setiap sel status: tarikh/masa + siapa
 
 | CR ID | Tajuk | Jenis | Priority | Tier | Keputusan | Submitted | Evaluated | Decided | Implemented | Verified | Closed | PR | Verified oleh |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| CR-001 | (login bug) | Critical defect | | PM | | | | | | | | | |
-| CR-002 | (PDF export / QR code) | New requirement | | CCB | | | | | | | | | |
-| CR-003 | (DB optimisation / library upgrade) | Performance | | PM | | | | | | | | | |
-| CR-004 | (mobile app) | Enhancement | | CCB | | | | | | | | | |
+| CR-001 | Login rejects valid passwords | Critical defect | Critical | PM | Approved | 2026-12-17 21:19 | | | | | | | |
+| CR-002 | PDF report export for lecturers | New requirement | Medium | CCB | Approved | 2026-12-17 20:44 | | | | | | | |
+| CR-003 | Slow portfolio and mark queries | Performance / environment | Medium | PM | Approved | 2026-12-17 21:20 | | | | | | | |
+| CR-004 | Native mobile app with offline sync | Enhancement | Low | CCB | Deferred | 2026-12-17 21:19, Aiman | | | N/A (deferred) | N/A (deferred) | | - | - |
 
 ## Sejarah perubahan log
 
 | Tarikh/masa | CR | Perubahan | Oleh |
 |---|---|---|---|
+| 2026-12-18 HH:MM | CR-001 hingga CR-004 | Log diisi: tajuk, jenis, priority, tier, keputusan dan masa Submitted | Aiman |

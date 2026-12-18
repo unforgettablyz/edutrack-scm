@@ -5,6 +5,41 @@ Change Requests (CRs) it includes. Version numbers follow SemVer.
 
 ---
 
+## v1.1.0 - 18 Dec 2026
+
+Second release. Contains only Change Requests approved under docs/scm/Change_Control_Policy.md.
+
+### Approved changes
+
+| CR | Issue | Type | Change | CIs changed |
+|---|---|---|---|---|
+| CR-001 | #24 | Fixed | Valid mixed-case passwords were rejected at login (FR-01). The password is no longer lower-cased before the bcrypt check. Regression test TC-01b added. | EDU-SRC-001 1.0 -> 1.1, EDU-TST-002 1.0 -> 1.1 |
+| CR-003 | #25 | Improved | Indexes on users.email, portfolio_items(student_id) and marks(student_id); the login lookup uses the email index and selects only the columns it needs (NFR-01). | EDU-DB-001 1.0 -> 1.1, EDU-SRC-001 1.1 -> 1.2 |
+| CR-002 | #22 | Added | Lecturers can export a student's assessment report as PDF (new FR-05). Lecturer-only; the PDF holds only that student's marks (NFR-03). | EDU-SRC-004 1.0 (new), EDU-CFG-003 1.0 -> 1.1, EDU-REQ-001 1.0 -> 1.1, EDU-DES-004 1.0 -> 1.1 |
+
+### Not included
+
+- CR-004 (#23) - Deferred to v2.0 by the CCB.
+
+### Merge conflict note
+
+CR-001 and CR-003 were approved at the same time (PM fast-track, 17 Dec 2026) and both changed `authenticate()` in
+`server/src/routes/auth.js`. The conflict was resolved on `perf/CR-003-db-index`, keeping
+CR-001's fix (no lower-casing) and CR-003's leaner query and public-user return
+(EDU-SRC-001 v1.2).
+
+### Upgrade steps from v1.0.0
+
+1. Run `db/schema.sql` again on a test database, or run only the three new `CREATE INDEX` lines on an existing one.
+2. `cd server && npm ci` (adds `pdfkit`).
+
+### Testing
+
+QA (Amar) ran the regression suite on develop after each CR on 18 Dec 2026: 4 of 4 tests
+passed for CR-001, CR-002 and CR-003 (GitHub Actions run #44). See `docs/qa/Regression_Log.md`.
+
+---
+
 ## v1.0.0 - Product Baseline (v1.0.0-prod)
 
 First working release of EduTrack: Student Portfolio & Assessment Management System

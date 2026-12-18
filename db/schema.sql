@@ -1,4 +1,4 @@
--- EDU-DB-001 Database schema (v1.0)
+-- EDU-DB-001 Database schema (v1.1 - CR-003)
 -- EduTrack - PostgreSQL. Matches docs/design/ERD.png (EDU-DES-002 v1.0).
 -- Run: psql -U postgres -d edutrack -f db/schema.sql
 
@@ -41,3 +41,9 @@ CREATE TABLE marks (
   feedback      TEXT,
   UNIQUE (assessment_id, student_id)
 );
+
+-- CR-003: indexes for the slow portfolio and marks pages (NFR-01).
+-- users.email already has an index from UNIQUE; idx_users_email is named for the CR record.
+CREATE INDEX IF NOT EXISTS idx_users_email ON users (email);
+CREATE INDEX IF NOT EXISTS idx_portfolio_student ON portfolio_items (student_id, created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_marks_student ON marks (student_id);
